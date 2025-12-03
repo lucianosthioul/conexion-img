@@ -6,6 +6,8 @@ import home2 from '../assets/images/home2.avif'
 import home3 from '../assets/images/home3.avif'
 import home4 from '../assets/images/home4.avif'
 import home5 from '../assets/images/home5.avif'
+import { fetchFromAPI, STRAPI_BASE_URL } from "../lib/conection";
+const data = await fetchFromAPI('home');
 
 ---
 
@@ -19,9 +21,9 @@ import home5 from '../assets/images/home5.avif'
         />
 
         <div class="pt-15 relative z-20 text-center text-white px-4 max-w-4xl mx-auto">
-            <p class="text-sm md:text-base uppercase tracking-[0.3em] mb-4 animate-fade-in-up">Bienvenidos a la excelencia</p>
+            <p class="text-sm md:text-base uppercase tracking-[0.3em] mb-4 animate-fade-in-up">{data.subtitle}</p>
             <h1 class="text-5xl md:text-7xl lg:text-8xl italic font-serif leading-tight mb-8">
-                Cultivando el <br/><span class="not-italic">Carácter</span>
+                {data.title}
             </h1>
             <div class="mt-12">
                 <span class="block w-[1px] h-24 bg-white/50 mx-auto"></span>
